@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comment Details - ChatHub</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <%- include('partials/header') %>
+
+    <div class="container">
+        <h1 class="page-title">Comment Details</h1>
+
+        <div class="comment-card" style="max-width: 600px; margin: 2rem auto;">
+            <div class="comment-header">
+                <span class="comment-user" style="font-size: 1.3rem;"><%= comment.user %></span>
+                <span class="comment-id">ID: Private</span>
+            </div>
+
+            <div class="comment-body" style="font-size: 1.15rem; margin: 1rem 0;">
+                <%= comment.text %>
+            </div>
+
+            <div class="comment-footer">
+                <div class="likes-badge" style="font-size: 1.05rem;">
+                    💖 <span><%= comment.likes %></span> Likes
+                </div>
+
+                <div class="card-actions">
+                    <form action="/comments/<%= comment._id %>/like" method="POST" class="inline-form">
+                        <button type="submit" class="btn btn-like">
+                            👍 Like
+                        </button>
+                    </form>
+
+                    <form action="/comments/<%= comment._id %>/dislike" method="POST" class="inline-form">
+                        <button type="submit" class="btn btn-dislike">
+                            👎 Dislike
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 1.5rem;">
+            <a href="/" class="btn btn-secondary">
+                ⬅️ Back to Dashboard
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

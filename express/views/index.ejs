@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Comments</title>
+</head>
+<body>
+
+    <h1>Comments</h1>
+
+    <% comments.forEach(comment => { %>
+
+        <div >
+            <h3>User: <%= comment.user %></h3>
+            <p>ID: <%= comment.id %></p>
+            <p>Comment: <%= comment.Text %></p>
+        </div>
+
+    <% }) %>
+
+</body>
+</html>

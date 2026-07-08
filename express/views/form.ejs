@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comments Dashboard - ChatHub</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <%- include('partials/header') %>
+
+    <div class="container">
+        <h1 class="page-title">Community Discussions</h1>
+
+        <div class="actions-bar">
+            <a href="/comments/new" class="btn btn-primary">
+                ✨ Add New Comment
+            </a>
+        </div>
+
+        <div class="comments-list">
+            <% if (comments.length === 0) { %>
+                <div class="comment-card" style="text-align: center; padding: 3rem;">
+                    <p style="color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 1.5rem;">
+                        No comments yet. Start the conversation!
+                    </p>
+                    <a href="/comments/new" class="btn btn-primary" style="display: inline-flex;">
+                        Be the first to comment
+                    </a>
+                </div>
+            <% } %>
+
+            <% comments.forEach(comment => { %>
+                <div class="comment-card">
+                    <div class="comment-header">
+                        <span class="comment-user"><%= comment.user %></span>
+                        <span class="comment-id">ID: Private</span>
+                    </div>
+
+                    <div class="comment-body">
+                        <%= comment.text %>
+                    </div>
+
+                    <div class="comment-footer">
+                        <div class="likes-badge">
+                            💖 <span><%= comment.likes %></span> Likes
+                        </div>
+
+                        <div class="card-actions">
+                            <form action="/comments/<%= comment._id %>/like" method="POST" class="inline-form">
+                                <button type="submit" class="btn btn-like" title="Like comment">
+                                    👍 Like
+                                </button>
+                            </form>
+
+                            <form action="/comments/<%= comment._id %>/dislike" method="POST" class="inline-form">
+                                <button type="submit" class="btn btn-dislike" title="Dislike comment">
+                                    👎 Dislike
+                                </button>
+                            </form>
+
+                            <a href="/comments/<%= comment._id %>" class="btn btn-secondary" title="View details">
+                                View
+                            </a>
+
+                            <a href="/comments/<%= comment._id %>/edit" class="btn btn-edit" title="Edit comment">
+                                ✏️ Edit
+                            </a>
+
+                            <form action="/comments/<%= comment._id %>?_method=DELETE" method="POST" class="inline-form">
+                                <button type="submit" class="btn btn-delete" title="Delete comment">
+                                    🗑️ Delete
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+
+</body>
+</html>

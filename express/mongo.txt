@@ -1,0 +1,48 @@
+{
+    name:"Teja",
+    department:"Sale",
+    age: 25,
+    salary:75000,
+    city:"Mumbai",
+    skills:["Sales", "Negotiation"]
+},
+{
+    name:"Teja",
+    department:"Sale",
+    age: 25,
+    salary:95000,
+    city:"Mumbai",
+    skills:["Sales", "Negotiation"]
+},
+{
+    name:"Teja",
+    department:"Sale",
+    age: 25,
+    salary:85000,
+    city:"Mumbai",
+    skills:["Sales", "Negotiation"]
+},
+{
+    name:"Teja",
+    department:"Sale",
+    age: 25,
+    salary:105000,
+    city:"Mumbai",
+    skills:["Sales", "Negotiation"]
+}
+
+db.Employees.aggregate([
+    {
+        $match:{
+            department: "Sales"
+        }
+    }
+])
+
+dp.Employees.aggregate([
+    {
+        $project:{
+            salary:1
+        }
+    }
+])
